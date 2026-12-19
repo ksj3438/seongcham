@@ -7,6 +7,10 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="성주참외의 요리조리 일상 — 영상에 나온 제품 번호나 이름을 입력하면 해당 쿠팡 상품을 바로 찾을 수 있어요.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://ksj3438.github.io/seongcham/">
+<link rel="sitemap" type="application/xml" title="Sitemap" href="https://ksj3438.github.io/seongcham/sitemap.xml">
+<meta name="robots" content="index, follow">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="성주참외 제품 찾기">
 <meta property="og:description" content="영상에 나온 제품 번호나 이름으로 쿠팡 상품을 바로 찾아보세요.">
 <meta property="og:type" content="website">
@@ -136,6 +140,14 @@ a.channel:active{color:var(--ink)}
   text-wrap:pretty;
 }
 .sub strong{font-weight:700;color:var(--text)}
+.hero-guides{margin:14px 2px 0}
+.hero-guides a{
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 16px;
+  border:1px solid var(--ink); border-radius:999px; background:#FFFFFF; color:var(--ink);
+  font-size:13.5px; font-weight:600; letter-spacing:-.01em; text-decoration:none;
+  transition:background-color 160ms ease-out, color 160ms ease-out, transform 120ms ease-out;
+}
+.hero-guides a:active{transform:scale(.98)}
 
 /* ---------- search + tabs ---------- */
 .toolbar{
@@ -412,6 +424,10 @@ a.channel:active{color:var(--ink)}
   text-wrap:pretty;
 }
 
+.footnote a{color:var(--ink); font-weight:600; text-underline-offset:2px}
+.footnote-guide{margin:0 0 12px !important}
+.footnote-guide a{font-size:13px}
+
 /* ---------- wide screens (PC web / tablet) ---------- */
 @media (min-width:720px){
   .page{padding:calc(30px + env(safe-area-inset-top)) 28px calc(44px + env(safe-area-inset-bottom))}
@@ -450,6 +466,7 @@ a.channel:active{color:var(--ink)}
 @media (hover:hover){
   .tab:hover:not([aria-pressed="true"]){color:var(--ink)}
   .cta:hover{background:var(--ink); color:#FFFFFF}
+  .hero-guides a:hover{background:var(--ink); color:#FFFFFF}
   .empty-btn:hover{background:var(--ink); color:#FFFFFF}
   .clear:hover{background:var(--fill); color:var(--ink)}
 }
@@ -491,6 +508,7 @@ a.channel:active{color:var(--ink)}
     </a>
     <h1>영상 속 제품, 여기서 찾아보세요</h1>
     <p class="sub">영상에 나온 <strong>제품 번호(예: 05)</strong>나 이름을 입력하면 해당 상품을 바로 찾을 수 있어요.</p>
+    <p class="hero-guides"><a href="guides/">가이드·비교 글 보기 <span aria-hidden="true">→</span></a></p>
   </header>
 
   <form class="toolbar" id="searchForm" role="search" action="#" novalidate>
@@ -713,6 +731,7 @@ a.channel:active{color:var(--ink)}
   </div>
 
   <footer class="footnote" role="note">
+    <p class="footnote-guide"><a href="guides/">가이드·비교 글 전체 보기 →</a> · <a href="guides/mesh-chair/">메쉬 의자 고르는 기준</a> · <a href="guides/gaming-gear/">게이밍 마우스·키보드 조합</a> · <a href="guides/bulk-unit-price/">생필품 단가 계산 팁</a></p>
     <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p>이 페이지는 상품을 직접 판매하지 않으며, 가격·구성·재고·배송·환불은 쿠팡 상품 페이지에서 확인해 주세요.</p>
     <p>제품 정보는 2026년 12월 기준으로 정리했으며, 상품 구성과 판매 상태는 변경될 수 있습니다.</p>

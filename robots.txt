@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Naver Yeti, Googlebot 등 모든 크롤러에 전체 공개 페이지를 허용합니다.
+Sitemap: https://ksj3438.github.io/seongcham/sitemap.xml
