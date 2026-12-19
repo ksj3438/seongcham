@@ -2,5 +2,5 @@
 
 유튜브 채널 **성주참외의 요리조리 일상**(@seongcham_cook) 영상에 소개된 제품을 번호·이름으로 찾아보는 페이지입니다.
 
-- 공개 주소: https://ksj3438.github.io/seongcham-pick/
+- 공개 주소: https://ksj3438.github.io/seongcham/
 - 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
