@@ -287,7 +287,7 @@ td.num{font-variant-numeric:tabular-nums; white-space:nowrap}
 .hub-hero{padding:6px 0 0}
 .hub-hero h1{margin:12px 0 0; font-size:clamp(28px, 5vw, 42px); line-height:1.24; font-weight:700; letter-spacing:-.04em; text-wrap:balance}
 .guide-grid{display:grid; gap:16px; margin-top:26px}
-@media (min-width:760px){ .guide-grid{grid-template-columns:repeat(3, minmax(0,1fr))} }
+@media (min-width:760px){ .guide-grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
 .guide-card{
   display:flex; flex-direction:column; padding:20px;
   border:1px solid var(--hairline); border-radius:22px; background:#FFFFFF;

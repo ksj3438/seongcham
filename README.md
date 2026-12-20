@@ -7,6 +7,7 @@
   - 메쉬 의자 고르는 기준 & 시디즈 T60 체크포인트: https://ksj3438.github.io/seongcham/guides/mesh-chair/
   - 가성비 게이밍 마우스·키보드 입문 조합: https://ksj3438.github.io/seongcham/guides/gaming-gear/
   - 1인 가구 생필품 단가 계산 팁: https://ksj3438.github.io/seongcham/guides/bulk-unit-price/
+  - 오메가3 영양제 고르는 기준 & 커클랜드 슈퍼오메가3 180정 체크포인트: https://ksj3438.github.io/seongcham/guides/omega3/
 - 사이트맵: https://ksj3438.github.io/seongcham/sitemap.xml
 - 크롤러 안내: https://ksj3438.github.io/seongcham/robots.txt
 - 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
