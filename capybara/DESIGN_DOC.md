@@ -279,3 +279,56 @@
 - 배포: `capybara_roguelike/`·`seongcham-pick/capybara/` → `https://ksj3438.github.io/seongcham/capybara/` · `downloads/카피바라_던전_v6.html`(three.global.js 인라인 단일 파일) · 미니앱 `9b884e73-32d9-4e86-90f8-f705c67bca00` · 스크린샷 `downloads/카피바라_v6_스크린샷/`.
 - 남은 것: 스테이지 2~20 배경 테마·전투(잠금 슬롯만 구현), 실결제 미연동(상점 버튼 라벨 '테스트 지급·실제 결제 없음'), Rosebud GLB/오디오 미채택 판단(GLB: 헬멧+망토 광택 플라스틱·리그/애니 없음 → 스타일 비적합, village-music.mp3: 114s·1.8MB — 다운로드 가능하나 자체 신디사이저 BGM 유지).
 - AI 검수: Gemini(pass, cf 0.95)·ChatGPT(조건부 승인, 잠정 75→80/100)·Claude(fix — 경미 수정 3건, 차단급 아님). 반영: Galmuri11 OFL·three MIT·Kenney CC0 라이선스 고지 주석 보강, '테스트 구매'→'테스트 지급' 문구 수정. 미반영(후속 제안): 실기기 iPhone Pickle 실측(FPS·백그라운드 복귀·오디오 resume), 사람 3회 플레이 기록 기반 난이도 보정, BGM/SFX/진동 개별 토글·'효과 줄이기' 옵션, 낮은 SFX +4~6dB 보정.
+
+
+---
+
+# v7 (2026-12-21) — 진짜 3D GLB 카피바라 + 탈AI UI 재제작
+
+성주님 피드백: "카피바라 모델링 이상하다(절차적 구체·로프트) · UI AI티 빼라 · 아까 찾은 3D AI랑 게임 제작 AI도 써라" + 실플레이 피드백 2건(웨이브 길이·공격속도).
+
+## 1) 카피바라 모델: 절차적 → 3D AI 생성 `.glb`
+- **기존(v6)**: `buildCapybaraProc()`(구체·로프트·캔버스 털 텍스처 약 600줄) — 코드에서 완전 제거.
+- **v7**: `buildCapyV7()` — 3D AI가 생성한 `.glb`를 `THREE.GLTFLoader`(r180, `GLTFLoader.global.js`)로 읽어 씬에 붙인다.
+  - 로딩: `assets/capybara.glb` fetch(GitHub Pages·로컬 http) → 실패 시 `window.__CAPY_GLB_B64`(단일 HTML 인라인 base64) → 둘 다 없으면 에러 토스트(절차 모델 fallback 없음).
+  - 정규화: GLB +X(코끝) → 게임 +Z(정면)로 `rotation.y=-π/2`, 몸길이 `V7_LEN=1.66` 기준 스케일, 바닥 y=0·중심 정렬. 머리 위 귤(시그니처)은 실제 정점에서 '꼭대기 7% 정점의 평균 위치'를 찾아 그 위에 얹음.
+  - 포즈: 단일 메시라 리그가 없어 `rig` 그룹을 절차적으로 변형 — idle(호흡)·move(통통 튀기+좌우 흔들기)·dash(앞으로 기울어지며 납작)·sit·upright(뒷다리로 서기)·sleep·soak·cheer·title.
+  - 재질: `metalness 0 · roughness 1`, 따뜻한 emissive 리프트(`0x2a1a0e`, 0.16)로 그늘에서도 얼굴이 죽지 않게. 그림자 캐스터로 등록.
+  - 마을 주민 4마리도 같은 GLB 클론(scale 1.22/1.18/0.70/0.64), 아기 2마리는 귤 없음(`noOrange`).
+- **모델 확보 경로(정직 기록)**:
+  - TRELLIS.2(HF `microsoft/TRELLIS.2`, `cpuai/TRELLIS-2`, `suvadityamuk/trellis2-cuda`) — 셸 API 시도 3곳 모두 익명 ZeroGPU 한도/시간 초과로 실패. `trellis2-cuda`가 13.7초에 만든 GLB는 검증 결과 **두께 0.03의 평면 판**이라 폐기(`work/capy7/trellis2_cuda_capy.glb`).
+  - 브라우저(다른 IP)로 위 두 공간 UI 업로드 시도 → 두 곳 모두 "Uploading 1 file..."에서 멈춤(브라우저→HF 업로드 미완료) → 브라우저 반납(다른 작업 대기).
+  - **TripoSR(Stability AI, CPU 공간 `gdTharusha/3D-Modle-Generator`)** 성공: 115,656 tris·정점 컬러 GLB 확보(98.6초).
+  - 입력 컷: 원본 3마리 사진(908×512)에서 앞쪽 아기 1마리 크롭 → BRIA-RMBG 배경 제거 → 옆 카피바라 잔여분 마스크 제거 → RGBA 정사각(`work/capy7/capy_square_1024_rgba.png`).
+  - 후처리(`_capy_qa/v7/optimize_glb.py`): 라플라시안 스무딩 1회 → pyfqmr 감면 115,656→48,000면(24,102 verts) → 정점 색은 원본 유지 → 정점 노멀 재계산. **최종 `assets/capybara.glb` 1.19MB**.
+  - 팔레트 재채색 실험(캐러멜/크림 털)은 2차 검토에서 창백해져 미채택(원본 사진 유래 색이 더 카피바라답고 따뜻함).
+
+## 2) 탈AI UI — 전면 재설계
+- v6 CSS 3블록(base/v5/v6) 폐기 → `v7-ui.css` 1블록. body 마크업·JS 생성 마크업도 새 구조.
+- **폐기**: 이모지 25종(아이콘·보스·웨이브 핍·문구) · 크림/베이지 둥근 패널+갈색 2px 테두리 · 하드섀도 · 알약 뱃지 나열 · 그라데이션 글자 제목 · Galmuri 전면 사용.
+- **새 방향(design_direction.md)**: 잉크톤 다크 크롬(`#12100d/#1a1612/#221c16`), 헤어라인 `rgba(255,240,220,.14)`, 텍스트 `#f7f0e5/#c9bca9/#8f8271`, **귤빛 액센트 하나 `#ff9e3d`**(주요 버튼·진행 핍·활성 상태), 체력 `#e2584a`·회복 `#7fcf92`·보석 `#86d9ea`·골드 `#f0c15a`. 라인 아이콘 1.7 stroke 통일. 4px 그리드. 스크림 그라데이션으로 야외 장면 위 가독성 확보.
+- **적용 화면**: 로비(워드마크+통계+주 버튼+3 ghost 버튼) · HUD(체력바·보석·일시정지·스테이지/처치·7핍) · 보스바 · 콤보 · 배너 · 조이스틱/구르기·과즙 샤워 버튼(원형) · 카드 선택 시트 · 스테이지 맵 시트(20개) · 클리어 모달 · 상점 시트 · 일시정지/게임오버 메뉴 리스트 · 마을 상단바·하단 3버튼·이동바·아이템/보관함/카탈로그 시트 · 토스트 · 데미지 숫자.
+- 새 SVG 라인 아이콘 22종 추가(지도·화살표·X·체크·자물쇠·메달·도구·이동·중앙·등롱·울타리·꽃밭·바구니·나무·벚꽃·버섯·해먹·오리·온천·텐트·분수).
+
+## 3) 밸런스·손맛 (성주님 실플레이 피드백)
+- **발사 간격**: 기본 `0.50s` — `P.fireCd = Math.max(0.19, 0.50 / P.fireMul)`. 공속 카드('비타민 C 펌프') `+25%`/장 · 최대 6장 → 0.40/0.33/0.29/0.25/0.22/0.20s.
+- **한 발의 무게**: 기본 데미지 14→26, 탄 크기 0.19→0.27(스킬 0.33), 탄속 19→21, 히트스톱 0.018→0.030s(크리 0.045→0.060s), 넉백 ×1.22, 명중 버스트 3→6개(크리 9→14개)+명중 링, 머즐 플래시 추가. 과즙 샤워 18→30(충격파 14→26). 대시 타격 12→18.
+- **하트 드롭**: slime 3.2→4.5% · goblin 4.5→5.5% · shaman 6→7.5%.
+- **웨이브 스크립트**(`WAVE_SCRIPTS`+`startWave`): 12 / 15 / 17(미니보스 포함) / 21 / 25 / 26 / 18(보스 포함)마리, 0.4s부터 1.3~2.2s 간격 스트리밍 + 시간차 증원. 스테이지 2~20은 스테이지 수 비례 자동 확장.
+- **봇 자동 완주 측정**(`_capy_qa/v7/q7_bot.py`, 렌더 끔·스와프트셰이더 보정): 웨이브 길이 **19.7 / 23.9 / 25.4 / 28.0 / 29.6 / 29.0 / 36.0초**, 합계 **192.1초(3.2분)**, 처치 139, 카드 7장 소비, 최종 HP 100(완벽 카이팅 봇 기준).
+
+## 4) 조이스틱·카드 모달 충돌 수정
+- `v7ResetInput()` 추가: `joyId`·`input.jx/jy`·`keys` 초기화, `joyKnob.style.transform` 제거, `joyBase` 인라인 위치 제거, `releasePointerCapture` 시도.
+- 호출 지점: `openCards()` · `chooseCard()` · `openPause()` · `onPlayerDown()` · `finishStageClear()`.
+- 검증: 조이스틱을 누른 채로 `forceWaveClear()` → 카드 모달: knob `translate(29.7px,-29.7px)` → `''`, controls hidden, 카드 3장. 카드 선택 후 wave 2 시작·controls 복귀.
+
+## 5) AI 협업(초압축 YAML)
+- **Gemini(gemini-3.5-flash-lite)**: `_capy_qa/v7/gemini_design_req.txt` → `gemini_design_res.yaml` — verdict pass(cf 0.92). 반영: 배너/카드 오버레이 스크림 강화, 카드 아이콘 구분색, 게임오버 카드에서 보상 축소, 파티클 남발 금지. 미채택: 하트 확률 12%(과함)·피격 후 0.4s 무적 추가(v6에 이미 0.85s invuln 존재).
+- Claude/ChatGPT 교차검수는 브라우저 좌석이 다른 작업에 배분되어 이번 라운드엔 미실시(후속).
+
+## 6) QA·배포
+- `_capy_qa/v7/q7_village.py`: 로비 → 마을 장식 13종 배치·수확·이동·보관·보관함·재배치·철거·카탈로그·카메라·온천/연못 잠수·습성·새로고침 유지 — **콘솔 에러 0**.
+- `_capy_qa/v7/q7_battle.py`: 스테이지 맵(20개·open 1/locked 19) → 웨이브1(핍 7, 발사간격 `max(P.fireCd)=0.50`, 실측 0.438/0.373 샘플링 한계) → 조이스틱/카드 리셋 → 컨텍스트 손실 복구 → 스킬/대시 → 미니보스 → 카드 → 보스('멧돼지 왕', 958HP) → 클리어('스테이지 1 클리어', 보석 +70, localStorage `{"1":true}`) → 마을 → 스테이지 맵 cleared 1/스텝 7 → 로비 최고 기록 → 오프라인 오디오 파형 — **콘솔 에러 0**(강제 컨텍스트 손실 테스트 중 WebGL 경고만).
+- 단일 HTML: `_capy_qa/v7/build_single_v7.py` → `downloads/카피바라_던전_v7.html`(3.86MB, three+GLTFLoader+GLB base64 인라인). `file://`에서 `src='inline-b64'`, 콘솔 에러 0·외부 요청 0, 로비/마을/전투 정상.
+- 배포: `capybara_roguelike/`(index.html 1.19MB + three.global.js + GLTFLoader.global.js + assets/capybara.glb 1.19MB) → GH Pages `seongcham-pick/capybara/` · 단일 HTML · 미니앱 `9b884e73-32d9-4e86-90f8-f705c67bca00` · 스크린샷 `downloads/카피바라_v7_스크린샷/`.
+- 알려진 한계: 스테이지 2~20 미구현(잠금 슬롯), 실결제 미연동(테스트 지급), TRELLIS.2 텍스처 모델 미확보.
