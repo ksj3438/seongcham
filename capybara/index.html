@@ -4099,6 +4099,8 @@ window.__capy = {
   startRun: startRun, doDash: doDash, doSkill: doSkill, openCards: openCards, openShop: openShop,
   hurtPlayer: hurtPlayer, revivePlayer: revivePlayer, startWave: startWave, killAll: function () { enemies.forEach(function (e) { killEnemy(e); }); },
   addGems: function (n) { gems += n; saveGems(); updateHud(); vgUpdateGemsUi(); }, getGems: function () { return gems; },
+  sfxInfo: function () { return { decoded: Object.keys(sfxBuffers), total: Object.keys(SFX_DATA).length, on: sfxOn, ctx: ac ? ac.state : 'none' }; },
+  sfx: function (k) { sfx(k || 'ui'); },
   village: {
     state: village, items: VG_ITEMS, scene: vScene, cam: vCam,
     enter: villageEnter, leave: villageLeave, place: vgPlace, harvest: vgHarvest, remove: vgRemove, harvestAll: vgHarvestAll,
