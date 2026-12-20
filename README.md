@@ -10,11 +10,13 @@
   - 오메가3 영양제 고르는 기준 & 커클랜드 슈퍼오메가3 180정 체크포인트: https://ksj3438.github.io/seongcham/guides/omega3/
 - 사이트맵: https://ksj3438.github.io/seongcham/sitemap.xml
 - 크롤러 안내: https://ksj3438.github.io/seongcham/robots.txt
+- AI 자동화 공장 타이쿤 무료 템플릿: https://ksj3438.github.io/seongcham/factory/
 - 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
 ## 폴더
 
 - `index.html` — 제품 번호·이름 검색 허브 (제품 12개, 파트너스 단축 링크)
+- `factory/index.html` — 누구나 쓰는 범용 AI 자동화 공장 타이쿤 템플릿 (범용 샘플 데이터, localStorage 저장, 내 AI 커스텀 프롬프트 복사 버튼)
 - `guides/index.html` — 가이드 목록
 - `guides/guides.css` — 가이드 공용 스타일
 - `guides/*/index.html` — 가이드 글 (모든 글 상단·하단에 대가성 문구 표시)
