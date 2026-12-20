@@ -15,7 +15,7 @@
 
 ## 폴더
 
-- `index.html` — 제품 번호·이름 검색 허브 (제품 12개, 파트너스 단축 링크)
+- `index.html` — 제품 번호·이름 검색 허브 (제품 13개, 파트너스 단축 링크)
 - `factory/index.html` — 누구나 쓰는 범용 AI 자동화 공장 타이쿤 템플릿 (범용 샘플 데이터, localStorage 저장, 내 AI 커스텀 프롬프트 복사 버튼)
 - `guides/index.html` — 가이드 목록
 - `guides/guides.css` — 가이드 공용 스타일
