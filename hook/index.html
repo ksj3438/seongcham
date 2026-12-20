@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
+<title>무료 숏폼 훅 생성기 — 릴스·쇼츠 첫 3초 훅 12개 만들기 | 성주참외의 요리조리 일상</title>
+<meta name="description" content="주제와 대상만 넣으면 쇼츠·릴스 첫 3초 훅 문장 12개를 만들어 주는 무료 도구. 마음에 드는 문장은 복사해서 바로 쓰세요. 입력한 내용은 어디에도 전송되지 않습니다.">
+<meta name="robots" content="index, follow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://ksj3438.github.io/seongcham/hook/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="성주참외의 요리조리 일상">
+<meta property="og:title" content="무료 숏폼 훅 생성기 — 내 주제로 훅 12개 뽑기">
+<meta property="og:description" content="주제와 대상만 넣으면 쇼츠·릴스 첫 3초 훅 문장 12개를 만들어 주는 무료 도구. 입력값은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://ksj3438.github.io/seongcham/hook/">
+<meta property="og:image" content="https://ksj3438.github.io/seongcham/images/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="48x48" href="../images/icon-48.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"무료 숏폼 훅 생성기","url":"https://ksj3438.github.io/seongcham/hook/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (웹 브라우저)","inLanguage":"ko-KR","description":"주제와 대상을 넣으면 쇼츠·릴스 첫 3초 훅 문장 12개를 만들어 주는 무료 도구. 입력값은 서버로 전송되지 않습니다.","isPartOf":{"@type":"WebSite","name":"성주참외 제품 찾기","url":"https://ksj3438.github.io/seongcham/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}
+</script>
+<style>
+  :root{
+    --ground:#FFFFFF; --fill:#F5F5F7; --text:#0A0A0B; --ink:#111111; --quiet:#6B6B72;
+    --faint:#70707A; --hairline:#EDEDEF; --line:#E5E5E8; --coral:#E2491F; --amber:#FFC53D; --tint:#FFF3EC;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; background:#FFFFFF; scroll-behavior:smooth}
+  body{margin:0;background:var(--ground);color:var(--text);
+    font-family:Pretendard,"Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",system-ui,sans-serif;
+    font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+  [hidden]{display:none !important}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+  ::selection{background:#111111; color:#FFFFFF}
+  .skip{position:absolute; left:-9999px; top:0; padding:10px 14px; background:var(--ink); color:#fff; font-size:14px; font-weight:600; text-decoration:none; border-radius:0 0 10px 0}
+  .skip:focus{left:0; top:0}
+  .topbar{border-bottom:1px solid var(--hairline); background:#FFFFFF}
+  .topbar-inner{width:100%; max-width:860px; margin:0 auto; padding:calc(6px + env(safe-area-inset-top)) 16px 6px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .brand{display:inline-flex; align-items:center; gap:8px; min-height:44px; color:var(--text); font-size:14.5px; font-weight:700; letter-spacing:-.02em; text-decoration:none; white-space:nowrap}
+  .brand-mark{display:inline-grid; place-items:center; flex:none; width:26px; height:26px; border-radius:8px; background:var(--ink); color:#FFFFFF; font-size:14px; font-weight:700; line-height:1}
+  .topnav{display:flex; align-items:center; gap:2px}
+  .topnav a{display:inline-flex; align-items:center; min-height:44px; padding:0 8px; border-radius:10px; color:var(--quiet); font-size:13.5px; font-weight:500; text-decoration:none; white-space:nowrap}
+  .topnav a[aria-current="page"]{color:var(--ink); font-weight:700}
+  .page{width:100%; max-width:860px; margin:0 auto; padding:18px 16px 8px}
+  @media (min-width:720px){ .topbar-inner{padding-left:28px; padding-right:28px} .page{padding:28px 28px 8px} }
+  .disclosure{display:flex; gap:10px; align-items:flex-start; margin:0 0 18px; padding:12px 14px; background:var(--fill); border:1px solid var(--line); border-radius:12px; font-size:12.5px; line-height:1.6; color:var(--quiet)}
+  .disclosure strong{display:block; font-size:12.5px; font-weight:700; color:var(--text); margin-bottom:1px}
+  .kicker{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; color:var(--quiet); letter-spacing:.02em}
+  .pill{display:inline-block; background:var(--ink); color:#fff; font-size:11px; font-weight:700; letter-spacing:.08em; padding:3px 9px; border-radius:999px}
+  h1{font-size:clamp(28px,5vw,40px); line-height:1.2; letter-spacing:-.03em; margin:10px 0 10px}
+  .lead{font-size:15.5px; color:var(--quiet); margin:0 0 8px}
+  .card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; margin-top:14px}
+  label{display:block; font-size:12.5px; font-weight:700; color:var(--quiet); margin:8px 0 4px}
+  input{width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; color:var(--text)}
+  input:focus{outline:2px solid var(--coral); outline-offset:1px}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:560px){ .grid2{grid-template-columns:1fr} }
+  .row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px}
+  button{font:inherit; font-size:15px; cursor:pointer; border-radius:10px; padding:11px 15px; border:1px solid var(--line); background:#fff; color:var(--text)}
+  button.primary{background:var(--coral); border-color:var(--coral); color:#fff; font-weight:800}
+  button.mini{padding:6px 11px; font-size:13px}
+  .count{color:var(--quiet); font-size:13.5px; margin:16px 2px 0}
+  .list{display:flex; flex-direction:column; gap:10px; margin-top:10px}
+  .hook{border:1px solid var(--line); border-radius:14px; padding:13px 15px; background:#fff}
+  .hook .top{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--quiet); margin-bottom:4px; flex-wrap:wrap}
+  .hook .num{font-weight:800; color:var(--coral)}
+  .hook .cat{background:var(--tint); border-radius:999px; padding:1px 8px; color:#7A2A0D; font-weight:700}
+  .hook .txt{font-size:19px; font-weight:800; letter-spacing:-.01em; line-height:1.42}
+  .hook .why{font-size:13px; color:var(--quiet); margin-top:4px}
+  .hook .btns{margin-top:8px}
+  .score-total{font-size:30px; font-weight:900; color:var(--coral)}
+  .checks label{display:flex; gap:8px; align-items:flex-start; font-size:14px; font-weight:500; color:var(--text); margin:7px 0}
+  .checks input{width:18px; height:18px; margin-top:3px; flex:none; accent-color:var(--coral)}
+  .note{font-size:13px; color:var(--quiet)}
+  .promo{background:linear-gradient(160deg,#17110D 0%,#241811 100%); color:#fff; border-color:#241811; padding:22px}
+  .promo .kicker{color:#E9C7A3}
+  .promo .pill{background:var(--amber); color:#2a1a00}
+  .promo h2{font-size:clamp(21px,3.4vw,27px); line-height:1.3; letter-spacing:-.02em; margin:10px 0 8px}
+  .promo p{color:#E6D2BF; font-size:14.5px; margin:0 0 10px}
+  .promo .price{color:#fff; font-size:15px}
+  .promo .price strong{color:var(--amber); font-size:22px}
+  .promo .btn{display:inline-block; background:var(--amber); color:#2A1A00; font-weight:800; font-size:16px; padding:13px 22px; border-radius:12px; text-decoration:none; margin:6px 0 12px}
+  .promo .note{color:#CDB9A7}
+  .notes{margin-top:26px; font-size:13.5px; color:var(--quiet)}
+  .notes h2{font-size:17px; color:var(--text); margin:0 0 8px}
+  .notes ul{margin:0; padding-left:20px}
+  .notes li{margin:5px 0}
+  .site-foot{max-width:860px; margin:28px auto 0; padding:18px 16px 40px; border-top:1px solid var(--hairline); font-size:12.5px; color:var(--quiet); line-height:1.7}
+  .foot-nav{display:flex; flex-wrap:wrap; gap:4px 14px; margin-bottom:10px}
+  .foot-nav a{color:var(--text); font-weight:600; text-decoration:none}
+  .toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#111; color:#fff; padding:9px 16px; border-radius:999px; font-size:13px; opacity:0; transition:opacity .2s; pointer-events:none}
+  .toast.on{opacity:1}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">성</span>
+      <span>성주참외 제품 찾기</span>
+    </a>
+    <nav class="topnav" aria-label="사이트 메뉴">
+      <a href="../">제품 찾기</a>
+      <a href="../guides/">가이드</a>
+      <a href="./" aria-current="page">훅 만들기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="page">
+
+  <p class="disclosure" role="note">
+    <span><strong>무료 도구 · 광고 및 제휴 안내</strong>이 페이지는 무료 숏폼 훅 생성기입니다. 도구 이용은 무료이고 입력한 내용은 서버로 전송·저장되지 않아요. 아래에서 안내하는 유료 상품(3,900원)은 판매자 본인의 상품이며, 사이트의 쿠팡 파트너스 제휴 링크는 판매자에게 수익이 될 수 있습니다. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span>
+  </p>
+
+  <header class="hero">
+    <div class="kicker"><span class="pill">FREE TOOL</span><span>무료 숏폼 훅 생성기</span></div>
+    <h1>내 주제로 훅 12개 뽑기</h1>
+    <p class="lead">쇼츠·릴스 첫 3초 자막에 쓰는 훅 문장을 자동으로 만들어 드려요. 주제와 대상을 넣고, 마음에 드는 문장을 복사해서 쓰세요. <strong>전체 50개 공식 중 맛보기 12개</strong>입니다.</p>
+  </header>
+
+  <section class="card" aria-label="재료 입력">
+    <div class="grid2">
+      <div><label for="topic">주제</label><input id="topic" value="릴스 만들기" autocomplete="off"></div>
+      <div><label for="target">대상</label><input id="target" value="릴스 초보" autocomplete="off"></div>
+      <div><label for="num">숫자 (숫자만)</label><input id="num" value="3" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="pain">고통 (시청자가 겪는 문제)</label><input id="pain" value="첫 3초에 다 넘어가요" autocomplete="off"></div>
+      <div style="grid-column:1/-1"><label for="result">결과 (과장 없이 말할 수 있는 변화)</label><input id="result" value="끝까지 보는 사람이 늘었어요" autocomplete="off"></div>
+    </div>
+    <div class="row">
+      <button class="primary" id="make" type="button">훅 12개 만들기</button>
+      <button id="reset" type="button">기본 예시로 되돌리기</button>
+    </div>
+    <p class="note" style="margin:10px 0 0">문장 틀만 자동으로 채워요. 사실·경험·수치는 영상에서 확인된 것만 쓰세요. 입력값은 어디에도 전송·저장되지 않습니다.</p>
+  </section>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="list" id="list"></div>
+
+  <section class="card" aria-label="훅 점검표">
+    <h2 style="margin:0 0 4px;font-size:19px">훅 자가 점검표 (100점)</h2>
+    <p class="note" style="margin:0 0 8px">마음에 드는 훅 하나를 골라 체크해 보세요.</p>
+    <div class="checks">
+      <label><input type="checkbox" data-pt="25"><span><b>첫 단어가 멈추게 하는가 (25)</b> — 첫 1~2단어에 대상·숫자·고통·반전 중 하나가 있나요?</span></label>
+      <label><input type="checkbox" data-pt="15"><span><b>길이가 짧은가 (15)</b> — 6~12어절 안에 들어오고 숨을 한 번에 읽을 수 있나요?</span></label>
+      <label><input type="checkbox" data-pt="15"><span><b>대상이 보이는가 (15)</b> — 누구에게 하는 말인지 0.5초 만에 알 수 있나요?</span></label>
+      <label><input type="checkbox" data-pt="20"><span><b>약속이 있는가 (20)</b> — 끝까지 보면 무엇을 얻는지 보이나요?</span></label>
+      <label><input type="checkbox" data-pt="25"><span><b>영상에서 지킬 수 있는가 (25)</b> — 과장·거짓 없이 본문에서 다 보여줄 수 있나요?</span></label>
+    </div>
+    <p style="margin:8px 0 0"><span class="score-total" id="score">0</span> <span class="note">/ 100점 (85점 이상: 사용 · 70~84점: 한 번 다듬기 · 70점 미만: 다른 공식으로)</span></p>
+  </section>
+
+  <section class="card promo" aria-label="전체 상품 안내">
+    <div class="kicker"><span class="pill">FULL PACK</span><span>리틀리 유료 상품 안내</span></div>
+    <h2>전체 훅 공식 50선 + 30초 대본 + 복붙 편집 프리셋</h2>
+    <p>무료 도구에 나온 12개 공식에 더해 — 50개 전체 공식(공식별 이유·예시 2개·주의), 30초 대본 템플릿 3종, 완성 예시 3편, 9:16 레이아웃·자막·색 5종·ffmpeg·CapCut 설정값, AI 프롬프트 3종, 오프라인 훅 생성기(50개)를 담은 PDF(31쪽) + 템플릿 ZIP(21파일)입니다.</p>
+    <p class="price"><strong>3,900원</strong> · 신규 출시 진입가 (이후 조정될 수 있음) · 결제 즉시 자동 전송</p>
+    <a class="btn" href="https://litt.ly/seongcham" target="_blank" rel="noopener nofollow">리틀리에서 구성 보기 →</a>
+    <p class="note">이 상품은 판매자 본인의 유료 상품이며, 조회수·수익을 보장하지 않습니다. 디지털 콘텐츠 특성상 결제 후 다운로드·파일 전송으로 제공이 개시되면 청약철회가 제한됩니다 — 결제 전에 상품 페이지의 구성과 안내를 확인해 주세요.</p>
+  </section>
+
+  <section class="notes" aria-label="이 도구에 대하여">
+    <h2>이 도구에 대하여</h2>
+    <ul>
+      <li>훅 공식 12개는 판매자가 직접 정리한 <strong>자체 문장 틀</strong>입니다. 다른 크리에이터의 대본을 옮긴 것이 아닙니다.</li>
+      <li>입력한 내용은 브라우저 안에서만 쓰이고 <strong>어디에도 전송·저장되지 않습니다</strong>.</li>
+      <li>"첫 3초", "자막 3~5단어" 같은 기준은 자체 제작 권장치이며 유튜브·인스타그램·틱톡의 공식 기준이 아닙니다.</li>
+      <li>훅이 조회수·수익을 보장하지 않습니다. 영상에서 지킬 수 있는 약속만 쓰세요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <nav class="foot-nav" aria-label="바닥글 메뉴">
+    <a href="../">제품 번호로 찾기</a>
+    <a href="../guides/">가이드 전체</a>
+    <a href="./">무료 훅 생성기</a>
+    <a href="../factory/">AI 자동화 공장 타이쿤</a>
+  </nav>
+  <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <p>이 페이지의 유료 상품(3,900원)은 판매자 본인의 상품이며 리틀리에서 판매합니다. 이 페이지는 상품을 직접 판매하지 않습니다.</p>
+  <p>도구의 결과물과 수치는 참고용이며, 조회수·수익·성과를 보장하지 않습니다. © 성주참외의 요리조리 일상 · 2026년 12월</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">복사했어요</div>
+
+<script>
+(function(){
+  'use strict';
+  var HOOKS = [{"id": "A01", "cat": "질문형", "name": "포기 이유 캐묻기", "template": "왜 다들 {주제}는 {숫자}일 만에 포기할까요?", "why": "'왜'를 붙이면 다들 겪는 일이 내 얘기처럼 들려 궁금해진다.", "caution": "영상에서 진짜 이유를 끝까지 풀어야 합니다. 질문만 던지고 끝내면 낚시가 돼요."}, {"id": "A02", "cat": "질문형", "name": "자기 진단 질문", "template": "{대상}, 혹시 {고통}?", "why": "'혹시~?' 예/아니오 질문은 0.5초 만에 '나 얘기네'라고 답하게 만든다.", "caution": "고통을 너무 아프게 찌르면 불쾌해요. '혹시~?'의 가벼운 말투를 유지하세요."}, {"id": "A04", "cat": "질문형", "name": "고수의 금지 행동 질문", "template": "{주제} 잘하는 사람들은 절대 안 하는 한 가지, 뭘까요?", "why": "'남들은 안 하는 것'은 비교 심리를 자극해 답을 끝까지 보게 만든다.", "caution": "'절대'는 근거 있는 내용일 때만. 확인한 한 가지만 콕 집으세요."}, {"id": "B01", "cat": "정보 격차형", "name": "아무도 안 알려주는 N가지", "template": "아무도 안 알려주는 {주제} {숫자}가지", "why": "'아무도 안 알려준다'는 말은 정보를 먼저 알려는 본능을 건드린다.", "caution": "정말 흔히 안 다루는 내용이어야 합니다. 뻔한 걸 넣으면 신뢰가 깎여요."}, {"id": "C01", "cat": "손실 회피형", "name": "당장 멈추세요", "template": "{주제} 이렇게 하고 있다면, 당장 멈추세요", "why": "손실 회피는 이득보다 크게 다가옵니다. '멈추라'는 말에 손가락이 멈춘다.", "caution": "진짜 문제겠고, 바로 고칠 방법을 보여줄 것. 겁주기만 하면 신뢰를 잃습니다."}, {"id": "C04", "cat": "손실 회피형", "name": "범인은 습관 하나", "template": "{고통}? {주제}에서 딱 하나만 고치면 됩니다", "why": "문제를 하나로 좁혀 주면 '나도 할 수 있겠다'는 희망을 준다.", "caution": "'이것만 하면 무조건'이라고 약속하지 말고 '저는 이렇게 바꿨어요'로 말하세요."}, {"id": "D03", "cat": "숫자·리스트형", "name": "N분 컷", "template": "{숫자}분이면 끝나는 {주제}", "why": "시간이 짧게 느껴지면 '지금 나도 해볼 수 있겠다'는 마음이 든다.", "caution": "실제로 그 시간 안에 끝나야 합니다. 과장하면 댓글에서 바로 들통나요."}, {"id": "E05", "cat": "반전형", "name": "N개면 충분", "template": "다들 {주제}는 어렵다고 하는데, 사실 {숫자}개면 됩니다", "why": "'어렵다'는 통념을 'N개'로 줄이면 부담이 사라진다.", "caution": "'사실 N개면 된다'고 한 것만큼은 확실히 보여 주세요."}, {"id": "F02", "cat": "만약~ 시나리오형", "name": "처음 시작한다면", "template": "만약 {주제}를 처음 시작한다면, 이 {숫자}가지부터 합니다", "why": "'처음으로 돌아간다면'은 경험담의 신뢰를 실어 준다.", "caution": "직접 해본 순서여야 합니다."}, {"id": "G01", "cat": "공감·고통형", "name": "다들 이렇게 하죠?", "template": "{고통}, 다들 이렇게 하고 있죠?", "why": "'다들'은 내가 이상한 게 아니라는 안도감을 주고 공감을 부른다.", "caution": "공감만 하고 끝내지 말고 '그래서 이렇게 바꿨어요'까지."}, {"id": "H01", "cat": "실험·도전형", "name": "N일 직접 해봤습니다", "template": "{숫자}일 동안 {주제}, 직접 해봤습니다", "why": "숫자와 '직접'은 실제 경험에서 나온 진정성 신호다.", "caution": "실제로 한 것만! 하지 않은 실험을 했다고 하면 허위광고입니다."}, {"id": "J05", "cat": "고백·직설형", "name": "바꾼 건 하나뿐", "template": "{주제}로 {결과}, 바꾼 건 딱 하나예요", "why": "적은 변화 × 큰 결과는 따라 하기 쉬워 보인다.", "caution": "결과는 실제 것만. '하나 바꾸면 무조건'이라고 말하지 마세요."}];
+  var DEFAULTS = {"주제": "릴스 만들기", "대상": "릴스 초보", "숫자": "3", "고통": "첫 3초에 다 넘어가요", "결과": "끝까지 보는 사람이 늘었어요"};
+  var SLOTS = ["주제","대상","숫자","고통","결과"];
+  var KEY = {"주제":"topic","대상":"target","숫자":"num","고통":"pain","결과":"result"};
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function hasBatchim(word){
+    var w = String(word||"").trim(); if(!w) return false;
+    var ch = w.charCodeAt(w.length-1);
+    if(ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 !== 0;
+    if(ch >= 0x30 && ch <= 0x39) return [true,true,false,true,false,false,true,true,true,false][ch-0x30];
+    return false;
+  }
+  function isRieul(word){
+    var w = String(word||"").trim(); if(!w) return false;
+    var ch = w.charCodeAt(w.length-1);
+    return ch >= 0xAC00 && ch <= 0xD7A3 && ((ch - 0xAC00) % 28 === 8);
+  }
+  function pickJosa(word, j){
+    var b = hasBatchim(word);
+    switch(j){
+      case "은": case "는": return b ? "은" : "는";
+      case "이": case "가": return b ? "이" : "가";
+      case "을": case "를": return b ? "을" : "를";
+      case "과": case "와": return b ? "과" : "와";
+      case "으로": case "로": return (b && !isRieul(word)) ? "으로" : "로";
+      case "이라면": case "라면": return b ? "이라면" : "라면";
+      default: return j;
+    }
+  }
+  function fillTemplate(tpl, vals){
+    var out = tpl.replace(/\{(주제|대상|숫자|고통|결과)\}(은|는|이|가|을|를|과|와|으로|로|이라면|라면)(?=$|[\s,.?!·/)\]])/g,
+      function(m, slot, j){ return vals[slot] + pickJosa(vals[slot], j); });
+    return out.replace(/\{(주제|대상|숫자|고통|결과)\}/g, function(m, slot){ return vals[slot]; });
+  }
+  function vals(){
+    var v = {};
+    for(var i=0;i<SLOTS.length;i++){ var s = SLOTS[i]; v[s] = ($(KEY[s]).value || "").trim() || DEFAULTS[s]; }
+    v["숫자"] = v["숫자"].replace(/[^0-9]/g, "") || "3";
+    return v;
+  }
+  var current = [];
+  function renderList(){
+    var v = vals();
+    current = HOOKS.map(function(h){ return { id:h.id, cat:h.cat, name:h.name, why:h.why, caution:h.caution, filled: fillTemplate(h.template, v) }; });
+    var list = $("list"); list.innerHTML = "";
+    current.forEach(function(h, idx){
+      var d = document.createElement("article"); d.className = "hook";
+      d.innerHTML = '<div class="top"><span class="num">'+esc(h.id)+'</span><span class="cat">'+esc(h.cat)+'</span><span>'+esc(h.name)+'</span></div>' +
+        '<div class="txt">'+esc(h.filled)+'</div>' +
+        '<div class="why">'+esc(h.why)+' · 주의: '+esc(h.caution)+'</div>' +
+        '<div class="btns"><button class="mini" type="button" data-i="'+idx+'">문장 복사</button></div>';
+      list.appendChild(d);
+    });
+    var btns = list.querySelectorAll("button.mini");
+    for(var k=0;k<btns.length;k++){
+      btns[k].addEventListener("click", function(){ copyText(current[Number(this.getAttribute("data-i"))].filled); });
+    }
+    $("count").textContent = "표시 중 " + current.length + "개 공식 (전체 50개 공식 중 맛보기)";
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $("toast"); el.textContent = msg; el.classList.add("on");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ el.classList.remove("on"); }, 1400);
+  }
+  function fallbackCopy(t, done){
+    var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("복사가 안 되면 길게 눌러 선택해 주세요"); }
+    document.body.removeChild(ta);
+  }
+  function copyText(t){
+    var done = function(){ toast("복사했어요"); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(done).catch(function(){ fallbackCopy(t, done); }); }
+    else fallbackCopy(t, done);
+  }
+  $("make").addEventListener("click", function(){ renderList(); $("count").scrollIntoView({behavior:"smooth", block:"start"}); });
+  $("reset").addEventListener("click", function(){ for(var i=0;i<SLOTS.length;i++){ $(KEY[SLOTS[i]]).value = DEFAULTS[SLOTS[i]]; } renderList(); });
+  var cbs = document.querySelectorAll('.checks input');
+  for(var i=0;i<cbs.length;i++){
+    cbs[i].addEventListener("change", function(){
+      var total = 0; var all = document.querySelectorAll('.checks input');
+      for(var j=0;j<all.length;j++){ if(all[j].checked) total += Number(all[j].getAttribute("data-pt")); }
+      $("score").textContent = total;
+    });
+  }
+  renderList();
+})();
+</script>
+</body>
+</html>

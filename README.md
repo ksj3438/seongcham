@@ -11,12 +11,14 @@
 - 사이트맵: https://ksj3438.github.io/seongcham/sitemap.xml
 - 크롤러 안내: https://ksj3438.github.io/seongcham/robots.txt
 - AI 자동화 공장 타이쿤 무료 템플릿: https://ksj3438.github.io/seongcham/factory/
+- 무료 숏폼 훅 생성기(무료 도구): https://ksj3438.github.io/seongcham/hook/
 - 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 
 ## 폴더
 
 - `index.html` — 제품 번호·이름 검색 허브 (제품 13개, 파트너스 단축 링크)
 - `factory/index.html` — 누구나 쓰는 범용 AI 자동화 공장 타이쿤 템플릿 (범용 샘플 데이터, localStorage 저장, 내 AI 커스텀 프롬프트 복사 버튼)
+- `hook/index.html` — 무료 숏폼 훅 생성기 (훅 공식 12개 맛보기 + 100점 자가 점검표, 입력값 서버 미전송, 리틀리 유료 상품 안내 링크 포함)
 - `guides/index.html` — 가이드 목록
 - `guides/guides.css` — 가이드 공용 스타일
 - `guides/*/index.html` — 가이드 글 (모든 글 상단·하단에 대가성 문구 표시)
