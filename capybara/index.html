@@ -91,7 +91,7 @@ button:disabled{opacity:.45;cursor:default}
 #boss-bar #boss-hp{position:absolute;right:0;top:0;font-size:12px;font-weight:600;color:var(--t2);font-variant-numeric:var(--num);text-shadow:var(--shadow-text)}
 #boss-bar.enraged .bb-fill{background:#ff7a45}
 #boss-bar.enraged .bb-name{color:#ffb08a}
-#combo{position:fixed;right:16px;top:calc(env(safe-area-inset-top) + 132px);z-index:21;display:flex;flex-direction:column;align-items:flex-end;line-height:1;pointer-events:none;text-shadow:var(--shadow-text)}
+#combo{position:fixed;right:16px;top:calc(env(safe-area-inset-top) + 132px);z-index:21;display:flex;flex-direction:column;align-items:center;line-height:1;pointer-events:none;text-shadow:var(--shadow-text);min-width:58px;padding:7px 10px 8px;border-radius:12px;background:rgba(20,16,12,.62)}
 #combo b{font-size:30px;font-weight:700;color:var(--accent);font-variant-numeric:var(--num)}
 #combo span{font-size:11px;font-weight:600;color:var(--t2);margin-top:3px}
 #combo.big b{font-size:36px}
@@ -106,17 +106,19 @@ button:disabled{opacity:.45;cursor:default}
 #vignette{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .3s}
 #vignette.low{opacity:1;box-shadow:inset 0 0 140px 30px rgba(150,20,16,.55)}
 #v9-tip{position:fixed;left:50%;bottom:calc(230px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:26;pointer-events:none;max-width:86vw;padding:10px 16px;border-radius:12px;background:rgba(18,16,13,.86);border:1px solid var(--line-2);color:var(--t1);font-size:15px;font-weight:700;text-align:center;white-space:nowrap}
-#banner{position:fixed;left:50%;top:21%;transform:translateX(-50%);z-index:25;text-align:center;pointer-events:none;width:100%;padding:0 20px}
+#banner{position:fixed;left:50%;top:21%;transform:translateX(-50%);z-index:25;text-align:center;pointer-events:none;width:100%;padding:18px 20px 20px;background:linear-gradient(180deg,rgba(16,13,10,0),rgba(16,13,10,.76) 22%,rgba(16,13,10,.76) 78%,rgba(16,13,10,0))}
+#banner-kick{font-size:14px;font-weight:700;color:var(--accent);margin-bottom:3px}
+#banner-kick:empty{display:none}
 #banner.show{animation:bannerIn 1.5s ease-out both}
 @keyframes bannerIn{0%{opacity:0;transform:translateX(-50%) translateY(6px)}10%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-10px)}}
-#banner-main{font-family:var(--font-t);font-weight:400;font-size:30px;color:var(--t1);text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35);letter-spacing:.01em}
-#banner-sub{margin-top:6px;font-size:13px;font-weight:600;color:var(--t2);text-shadow:var(--shadow-text)}
+#banner-main{font-family:var(--font-t);font-weight:400;font-size:30px;color:var(--t1);text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.35);letter-spacing:.01em;word-break:keep-all;text-wrap:balance;line-height:1.18}
+#banner-sub{margin-top:6px;font-size:14px;font-weight:600;color:var(--t1);word-break:keep-all;text-shadow:var(--shadow-text)}
 
 /* ---------- 조작부 ---------- */
 #controls{position:fixed;inset:0;z-index:15;pointer-events:none}
 #joy-zone{position:fixed;left:max(0px,calc((100vw - 560px)/2));bottom:0;width:58vw;max-width:320px;height:46vh;pointer-events:auto;touch-action:none}
 #joy-base{position:fixed;left:calc(max(0px,(100vw - 560px)/2) + 18px);bottom:calc(env(safe-area-inset-bottom) + 22px);width:118px;height:118px;border-radius:50%;background:rgba(18,14,10,.30);border:1px solid var(--line-2);pointer-events:none}
-#joy-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--accent);opacity:.9;box-shadow:0 2px 6px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);will-change:transform}
+#joy-knob{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:var(--accent);box-shadow:0 4px 0 #b4641c,0 7px 10px rgba(0,0,0,.35);will-change:transform}
 .act-btn{position:fixed;pointer-events:auto;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--t1);font-weight:600;background:rgba(20,16,12,.62);border:1px solid var(--line-2);overflow:hidden;touch-action:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .act-btn:active{transform:scale(.95)}
 .act-btn.pressing{transform:scale(.95)}
@@ -125,7 +127,8 @@ button:disabled{opacity:.45;cursor:default}
 #btn-dash{right:calc(max(0px,(100vw - 560px)/2) + 108px);bottom:calc(env(safe-area-inset-bottom) + 32px);width:68px;height:68px}
 #btn-skill{right:calc(max(0px,(100vw - 560px)/2) + 16px);bottom:calc(env(safe-area-inset-bottom) + 20px);width:84px;height:84px}
 #btn-skill .act-ic{width:28px;height:28px}
-#btn-skill.ready,#btn-dash.ready{border-color:rgba(255,158,61,.7)}
+#btn-skill,#btn-dash{border-width:2px;box-shadow:0 4px 0 rgba(12,9,6,.75)}
+#btn-skill.ready,#btn-dash.ready{border-color:var(--accent)}
 #btn-skill.ready .act-ic{color:var(--accent)}
 .act-cd{position:absolute;inset:0;border-radius:50%;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:var(--t1);background:conic-gradient(rgba(8,6,4,.68) calc(var(--p,0)*1turn),transparent 0)}
 
@@ -329,8 +332,8 @@ button:disabled{opacity:.45;cursor:default}
 
 /* ---------- 데미지 숫자 ---------- */
 #floaters{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
-.floater{position:absolute;transform:translate(-50%,-50%);font-weight:700;font-size:14px;color:var(--t1);text-shadow:0 1px 2px rgba(0,0,0,.7);animation:flt .78s ease-out forwards;font-variant-numeric:var(--num);white-space:nowrap}
-.floater.crit{font-size:19px;color:var(--gold)}
+.floater{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:17px;color:var(--t1);-webkit-text-stroke:3px #1e1b18;paint-order:stroke fill;animation:flt .78s ease-out forwards;font-variant-numeric:var(--num);white-space:nowrap}
+.floater.crit{font-size:23px;color:var(--gold)}
 .floater.heal{color:var(--heal)}
 .floater.gem{color:var(--gem);font-size:15px}
 @keyframes flt{0%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}20%{transform:translate(-50%,-70%) scale(1)}100%{opacity:0;transform:translate(-50%,-150%) scale(.94)}}
@@ -429,7 +432,7 @@ button:disabled{opacity:.45;cursor:default}
 <div id="v9-tip" class="hidden" role="status"></div>
 
 <!-- 웨이브 배너 -->
-<div id="banner" class="hidden"><div id="banner-main"></div><div id="banner-sub"></div></div>
+<div id="banner" class="hidden"><div id="banner-kick"></div><div id="banner-main"></div><div id="banner-sub"></div></div>
 
 <!-- 조작부 -->
 <div id="controls" class="hidden">
@@ -448,7 +451,7 @@ button:disabled{opacity:.45;cursor:default}
 <div id="modal-lobby">
   <div class="lobby-top">
     <h1 class="lobby-logo">카피바라 던전</h1>
-    <p class="lobby-sub">햇살 들판<span class="dot">·</span>마을<span class="dot">·</span>7웨이브</p>
+    <p class="lobby-sub">귤 하나 얹고 떠나는 스무 번의 모험</p>
   </div>
   <div class="lobby-bottom">
     <div class="lobby-stats">
@@ -1491,7 +1494,7 @@ function buildWorld() {
     }
     const rocksMesh = new T.Mesh(mergeGeos(stoneList), smat(0xd9d0d8));
     rocksMesh.castShadow = true; rocksMesh.receiveShadow = true;
-    world.add(rocksMesh);
+    world.add(rocksMesh); WORLD_DECOR.rocks = rocksMesh;
     // 연잎 8장
     for (let i = 0; i < 8; i++) {
       const a = R() * TAU, rad = R() * (POND.r - 0.9);
@@ -1835,8 +1838,8 @@ function buildWorld() {
     flowers.count = n;
     flowers.instanceMatrix.needsUpdate = true;
     if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
-    flowers.frustumCulled = false;
-    world.add(flowers);
+    flowers.frustumCulled = false; flowers.userData.full = n; flowers.userData.pick = Array.from({ length: n }, function () { return R(); });
+    world.add(flowers); WORLD_DECOR.meadow = flowers;
   }
 
   /* ---- 8b) v6 디테일 보강: 연꽃·토끼풀/들꽃 군락·버섯 군락·표지판 ---- */
@@ -3888,7 +3891,8 @@ function toast(msg) {
   toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1700);
 }
 let bannerTimer = 0;
-function showBanner(main, sub, ms) {
+function showBanner(main, sub, ms, kick) {
+  $('banner-kick').textContent = kick || '';
   $('banner-main').textContent = main;
   $('banner-sub').textContent = sub || '';
   const b = $('banner');
@@ -4907,7 +4911,7 @@ const V9 = {
   6:  { sky: [0x7cc0e6, 0xcfe6e4, 0xffe9c4, 0xfff2c0], land: [0xb7b35a, .38], leaf: [0x6faa48, .55], grass: [0xa8b24e, .35], sun: [0xffdc9c, 2.6], hemi: 0.92, fall: 0xffd27a, glow: 0xffe08a, prop: 'apple', gim: null, boss: 'toad' },
   7:  { sky: [0x6fb4e8, 0xbfe0f4, 0xffe8b0, 0xfff0b0], land: [0xe2bd5a, .62], leaf: [0xd9a94a, .5], grass: [0xe8c052, .82], sun: [0xffe09a, 2.7], hemi: 0.92, fall: 0xffe08a, glow: 0xffe9a0, prop: 'mill', gim: 'wind', boss: 'owl' },
   8:  { sky: [0x88a8a4, 0xc0d2c4, 0xe8e4cc, 0xf4f0d4], land: [0x8a9a6a, .52], leaf: [0x8aa06a, .55], grass: [0xa8a468, .55], sun: [0xf4ecca, 1.9], hemi: 0.9, fall: 0xe8e0c0, glow: 0xdcf0b0, prop: 'reed', gim: null, boss: 'golem' },
-  9:  { sky: [0x9cc4e4, 0xd6e8f4, 0xf6fafe, 0xffffff], land: [0xf0f6ff, .9], leaf: [0xf2f8ff, .8], grass: [0xe6f0fa, .82], sun: [0xf4f8ff, 2.0], hemi: 0.95, fall: 0xffffff, glow: 0xffffff, prop: 'snow', gim: 'ice', boss: 'boar' },
+  9:  { sky: [0x9cc4e4, 0xd6e8f4, 0xf6fafe, 0xffffff], land: [0xc6d6e8, .9], leaf: [0xdce8f4, .8], grass: [0xb4c8dc, .86], sun: [0xfff0dc, 1.85], hemi: 0.82, fall: 0xffffff, glow: 0xffffff, prop: 'snow', gim: 'ice', boss: 'boar' },
   10: { sky: [0x0c1238, 0x26306c, 0x5a5aa0, 0xfff0c0], land: [0x3c4684, .66], leaf: [0x46509a, .7], grass: [0x44509a, .66], sun: [0xc8c8ff, 1.45], hemi: 0.6, fall: 0xffe9a0, glow: 0xffe9a0, prop: 'star', gim: 'bless', boss: 'toad' },
   11: { sky: [0x7fbfae, 0xc2e6cc, 0xf2fbdc, 0xf6ffdc], land: [0x7aa858, .5], leaf: [0x5fae5a, .6], grass: [0x74b85a, .5], sun: [0xf6f8c8, 2.2], hemi: 0.9, fall: 0xb8e890, glow: 0xd6ffc0, prop: 'bamboo', gim: null, boss: 'owl' },
   12: { sky: [0x221c34, 0x3c3458, 0x5c5078, 0x9ad0ff], land: [0x5c5474, .78], leaf: [0x4e5a78, .8], grass: [0x566080, .78], sun: [0xb4c4f0, 1.4], hemi: 0.6, fall: 0x9ad0ff, glow: 0x8ae0ff, prop: 'crystal', gim: 'rock', boss: 'golem' },
@@ -4941,6 +4945,18 @@ function v9Recolor(mesh, hex, k) {
   }
   a.needsUpdate = true;
 }
+/* 스테이지별 꽃: [남길 비율, 꽃 색들] · 돌 색 */
+const V9_FLORA = { 2: [.35, 0xe8f4c8, 0xc8e8a0], 3: [1, 0xffb4d0, 0xffe0ea, 0xff94bc], 4: [.4, 0xb8d0ff, 0xe4ecff], 5: [.5, 0xd8a8ff, 0xff9ed8], 6: [.55, 0xffffff, 0xffd8b0], 7: [.25, 0xe8483c, 0xffb03c], 8: [.2, 0xf4ecc8], 9: [0], 10: [.45, 0xffe9a0, 0xc0c4ff], 11: [.25, 0xffffff, 0xe0f4b0], 12: [.16, 0x7ad8ff, 0xb48aff], 13: [.6, 0xff8a4c, 0xffc05a, 0xe8604c], 14: [.4, 0xffffff, 0xfff0b0], 15: [.2, 0xd8ff70], 16: [.35, 0xf0e08a, 0xe8b060], 17: [.6, 0x9ad8ff, 0xffffff], 18: [.5, 0xe0b0ff, 0xffe8c0], 19: [.1, 0x9aa8bc], 20: [.8, 0xffc83c, 0xff8a3c, 0xfff0b0] };
+const V9_ROCK = { 1: 0xd9d0d8, 4: 0x8aa0c0, 7: 0xd8b880, 9: 0xc4d4e4, 12: 0x7a7098, 13: 0xc89878, 15: 0x6a7a68, 16: 0x8a8a5c, 18: 0x8a7aa8, 19: 0x5c6470, 20: 0xe8c878 };
+function v9Flora(id) {
+  const m = WORLD_DECOR.meadow, f = V9_FLORA[id];
+  if (WORLD_DECOR.rocks) WORLD_DECOR.rocks.material.color.setHex(V9_ROCK[id] || 0xb8b8a8);
+  if (!m) return;
+  if (!m.userData.col) m.userData.col = m.instanceColor.array.slice();
+  if (!f) { m.instanceColor.array.set(m.userData.col); m.count = m.userData.full; }
+  else { m.count = Math.floor(m.userData.full * f[0]); const c = new T.Color(); for (let i = 0; i < m.count; i++) m.setColorAt(i, c.setHex(f[1 + Math.floor(m.userData.pick[i] * (f.length - 1))])); }
+  m.instanceColor.needsUpdate = true;
+}
 const v9 = { stage: 1, props: null, cache: {}, spin: [], gimT: 0, wind: 0, vx: 0, vz: 0 };
 function v9Theme(id) {
   const th = V9[id] || V9[1];
@@ -4948,6 +4964,7 @@ function v9Theme(id) {
     v9Recolor(WORLD_DECOR.land, th.land[0], th.land[1]);
     v9Recolor(WORLD_DECOR.canopy, th.leaf[0], th.leaf[1]);
   }
+  if (v9.stage !== id || id === 1) v9Flora(id);
   v9.stage = id;
   const g = WORLD_DECOR.grass.material.uniforms;
   g.uTint.value.setHex(th.grass[0]); g.uK.value = th.grass[1];
@@ -5232,7 +5249,7 @@ function v9Gimmick(dt) {
   if (g === 'wind') { v9.wind += dt; const w = Math.sin(v9.wind * 0.55), k = Math.max(0, Math.abs(w) - 0.35) * 2.6 * (w < 0 ? -1 : 1); if (P.dashT <= 0) P.pos.x = clamp(P.pos.x + k * dt, -ARENA, ARENA); if (Math.abs(k) > 0.4 && Math.random() < 0.35) burst(P.pos.x - Math.sign(k) * 4, rand(0.4, 2.0), P.pos.z + rand(-5, 5), 'white', 1, { speed: 0.5, up: 0.1, life: 0.5, size: 0.07 }); }
   else if (v9.gimT <= 0) {
     if (g === 'bless') { v9.gimT = 15; const x = clamp(P.pos.x + rand(-4, 4), -ARENA + 1, ARENA - 1), z = clamp(P.pos.z + rand(-4, 3), -ARENA + 1, ARENA - 1); spawnPickup('heart', x, z, 1); ringFx(x, z, 0.3, 1.4, 0x9af0a8, 0.5); }
-    else if (g === 'bolt' || g === 'rock') { v9.gimT = g === 'bolt' ? 4.2 : 4.4; const m = g === 'bolt' && state.wave > 3 ? 2 : 1; for (let k = 0; k < m; k++) { const a = rand(0, TAU), r = k ? rand(1.5, 4) : rand(0, 1.2); addAoe(P.pos.x + Math.cos(a) * r, P.pos.z + Math.sin(a) * r, 1.45, 1.15 + k * 0.2, 11 * v9Dmg(), g === 'bolt' ? 0xa8d8ff : 0xb0a0c0); } if (g === 'bolt') { hemi.intensity = 1.5; setTimeout(function () { hemi.intensity = V9[v9.stage].hemi; }, 90); } }
+    else if (g === 'bolt' || g === 'rock') { v9.gimT = g === 'bolt' ? 5.2 : 4.4; const m = g === 'bolt' && state.wave > 3 ? 2 : 1; for (let k = 0; k < m; k++) { const a = rand(0, TAU), r = k ? rand(1.5, 4) : rand(0, 1.2); addAoe(P.pos.x + Math.cos(a) * r, P.pos.z + Math.sin(a) * r, 1.45, 1.15 + k * 0.2, 11 * v9Dmg(), g === 'bolt' ? 0xa8d8ff : 0xb0a0c0); } if (g === 'bolt') { hemi.intensity = 1.5; setTimeout(function () { hemi.intensity = V9[v9.stage].hemi; }, 90); } }
   }
 }
 
@@ -5730,7 +5747,7 @@ function startRun(stageId) {
   if (state.mode === 'playing') v9Intro();
   renderNow();
 }
-function v9Intro() { const g = V9[state.stage].gim; showBanner('스테이지 ' + state.stage + ' · ' + STAGES[state.stage - 1].name, g ? V9_GIM[g] : '7단계를 모두 깨고 보스를 물리치세요', 1900); }
+function v9Intro() { const g = V9[state.stage].gim; showBanner(STAGES[state.stage - 1].name, g ? V9_GIM[g] : V9_BOSS[V9[state.stage].boss] + '이 기다려요', 1900, '스테이지 ' + state.stage); }
 function ensureAudio() { getAudioCtx(); }
 function toggleSfx() {
   sfxOn = !sfxOn;
