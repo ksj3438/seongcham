@@ -1913,10 +1913,10 @@ buildWorld();
 
 /* ---------------------------- 카피바라 모델 (v6: 동글동글 복슬복슬 아기 카피바라 — 다층 퍼 볼륨·털 터프트·고해상도 털 텍스처·따뜻한 캐러멜/크림 투톤·부드러운 조명) ---------------------------- */
 /* ==========================================================================
-   v7 카피바라 — TRELLIS.2 (3D AI)가 만든 .glb를 GLTFLoader로 불러온다.
+   v8 카피바라 — 좌우 대칭 자체 제작 모델(capy-tools/build_capy.js). 머리·다리 4개·눈이 따로 움직인다.
    - GitHub Pages/local http: ./assets/capybara.glb (fetch)
    - 단일 HTML·file://: window.__CAPY_GLB_B64 (인라인 base64)
-   동작(걷기·대시·앉기·잠수·점프)은 리그가 없어 절차적 변형으로 붙인다.
+   동작은 노드(head, legFL/FR/BL/BR, eyeL/R) 회전 + 몸 전체 절차 포즈로 만든다.
    ========================================================================== */
 const V7_CAPY = { ready: false, error: null, gltf: null, box: null, tris: 0, ms: 0, src: null };
 function v7B64ToBuf(b64) {
@@ -1937,6 +1937,7 @@ function v7CapyFinish(gltf, src, t0) {
     const ms = Array.isArray(o.material) ? o.material : [o.material];
     ms.forEach(function (m) {
       if (!m) return;
+      if (m.name === 'eye' || m.name === 'glint') return; // 눈은 반짝임 유지
       m.metalness = 0; m.roughness = 1;
       if (m.map) m.map.anisotropy = 4;
       m.emissive = new T.Color(0x2a1a0e); m.emissiveIntensity = 0.16; // 실내·그늘에서도 얼굴이 죽지 않게 따뜻한 리프트
@@ -1968,7 +1969,7 @@ function v7LoadCapyGltf() {
   if (window.__CAPY_GLB_B64 && location.protocol !== 'http:' && location.protocol !== 'https:') { fromB64(); return; }
   if (window.__CAPY_GLB_B64 && window.__CAPY_GLB_ONLY) { fromB64(); return; }
   try {
-    fetch('assets/capybara.glb').then(function (r) {
+    fetch('assets/capybara.glb?v=8').then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.arrayBuffer();
     }).then(function (buf) {
@@ -1978,7 +1979,7 @@ function v7LoadCapyGltf() {
 }
 
 /* ---- v7 카피바라 빌더: GLB 클론 + 머리 위 귤 + 절차 포즈 ---- */
-const V7_LEN = 1.66;               // 게임 월드 기준 몸길이(코끝~엉덩이)
+const V7_LEN = 1.74;               // 게임 월드 기준 몸길이(코끝~엉덩이)
 function buildCapyV7(opts) {
   opts = opts || {};
   const root = new T.Group();      // 게임이 위치·방향을 제어
@@ -1988,7 +1989,7 @@ function buildCapyV7(opts) {
   const inner = new T.Group();
   holder.add(inner);
   const api = {
-    root: root, rig: rig, holder: holder, inner: inner, opts: opts, model: null, mikan: null,
+    root: root, rig: rig, holder: holder, inner: inner, opts: opts, model: null, mikan: null, parts: null, lp: { fl: 0, fr: 0, bl: 0, br: 0, hy: 0, hz: 0 }, blinkT: rand(1, 4),
     t: rand(0, 4), phase: rand(0, 6), pose: { rx: 0, rz: 0, ry: 0, py: 0, cy: 1, cxz: 1 },
     attach: function () {
       if (this.model || !V7_CAPY.ready || !V7_CAPY.gltf) return;
@@ -2002,6 +2003,8 @@ function buildCapyV7(opts) {
       holder.position.set((b.min.z + b.max.z) * 0.5 * s, -b.min.y * s, -(b.min.x + b.max.x) * 0.5 * s);
       const H = b.size.y * s;
       this.model = sc;
+      const pt = {}; ['head', 'legFL', 'legFR', 'legBL', 'legBR', 'eyeL', 'eyeR', 'mikanAnchor'].forEach(function (k) { pt[k] = sc.getObjectByName(k) || null; });
+      this.parts = pt.head && pt.legFL && pt.legFR && pt.legBL && pt.legBR ? pt : null;
       if (!opts.noOrange) {
         // 머리 위 귤 — 꼭대기(머리) 정점들의 위치를 실제 지오메트리에서 찾는다
         root.updateMatrixWorld(true);
@@ -2027,7 +2030,9 @@ function buildCapyV7(opts) {
         const stem = new T.Mesh(GEO.cyl, smat(0x6b4a22, { roughness: 0.9 }));
         stem.scale.set(0.018, 0.04, 0.018); stem.position.set(0, 0.165, 0); g.add(stem);
         g.position.set(0, maxY * s - H * 0.035, headX * s);
-        holder.add(g); this.mikan = g;
+        if (pt.mikanAnchor) { g.scale.setScalar(1 / s); g.position.set(0, 0.115 / s, 0); pt.mikanAnchor.add(g); }  // 머리를 따라 움직이는 귤
+        else holder.add(g);
+        this.mikan = g;
       }
     },
     update: function (dt, mode, o) {
@@ -2043,11 +2048,11 @@ function buildCapyV7(opts) {
       } else if (mode === 'dash') {
         rx = -0.42; cy = 0.80; cxz = 1.10; py = 0.05;
       } else if (mode === 'sit') {
-        cy = 0.84; cxz = 1.07; rx = -0.10; ry = Math.sin(t * 0.7) * 0.05;
+        cy = 0.97; cxz = 1.02; rx = -0.30; py = -0.06; ry = Math.sin(t * 0.7) * 0.05;
       } else if (mode === 'upright') {
-        rx = -0.68; py = 0.06; cy = 1.03; cxz = 0.98; ry = Math.sin(t * 1.6) * 0.07;
+        rx = -0.68; py = 0.24; cy = 1.03; cxz = 0.98; ry = Math.sin(t * 1.6) * 0.07;
       } else if (mode === 'sleep') {
-        cy = 0.74; cxz = 1.08; rx = -0.05; rz = 0.04;
+        cy = 0.90; cxz = 1.05; py = -0.15;
       } else if (mode === 'soak') {
         py = Math.sin(t * 1.5) * 0.02; ry = Math.sin(t * 0.45) * 0.08;
       } else if (mode === 'cheer') {
@@ -2066,6 +2071,26 @@ function buildCapyV7(opts) {
       rig.rotation.set(p.rx, p.ry, p.rz);
       rig.position.y = p.py;
       rig.scale.set(p.cxz, p.cy, p.cxz);
+      const pt = this.parts; if (!pt) return;
+      // 다리: 회전 +값 = 발이 앞으로. 걷기는 대각선 다리끼리 짝(트롯)
+      let fl = 0, fr = 0, bl = 0, br2 = 0, hy = 0, hz = 0;
+      if (mode === 'move') { const w = Math.sin(this.phase) * 0.55; fl = w; br2 = w; fr = -w; bl = -w; hz = Math.sin(this.phase * 2) * 0.05; }
+      else if (mode === 'dash') { fl = fr = 1.15; bl = br2 = -1.15; hz = 0.25; }
+      else if (mode === 'sit') { fl = fr = -0.30; bl = br2 = 0.95; hz = -0.16; }
+      else if (mode === 'upright') { fl = 0.15; fr = 0.3; bl = br2 = -0.68; hz = -0.45; }
+      else if (mode === 'sleep') { fl = fr = 1.35; bl = br2 = 1.2; hz = -0.30; }
+      else if (mode === 'soak') { const w = Math.sin(t * 2.2) * 0.35; fl = w; fr = -w; bl = -w; br2 = w; hz = 0.10; }
+      else if (mode === 'cheer') { fl = fr = 0.9; hz = 0.18; }
+      if (mode === 'idle' || mode === 'title' || mode === 'sit' || mode === 'upright') { hy = Math.sin(t * 0.55) * 0.28 + Math.sin(t * 1.3) * 0.07; hz += Math.sin(t * 0.9) * 0.04; }
+      if (typeof o.lookY === 'number' && o.lookY) hy = clamp(o.lookY, -0.7, 0.7);
+      const l = this.lp, kl = mode === 'move' ? Math.min(1, dt * 28) : Math.min(1, dt * 10);
+      l.fl += (fl - l.fl) * kl; l.fr += (fr - l.fr) * kl; l.bl += (bl - l.bl) * kl; l.br += (br2 - l.br) * kl;
+      l.hy += (hy - l.hy) * Math.min(1, dt * 6); l.hz += (hz - l.hz) * Math.min(1, dt * 8);
+      pt.legFL.rotation.z = l.fl; pt.legFR.rotation.z = l.fr; pt.legBL.rotation.z = l.bl; pt.legBR.rotation.z = l.br;
+      pt.head.rotation.set(0, l.hy, l.hz);
+      this.blinkT -= dt; if (this.blinkT < -0.13) this.blinkT = 2 + Math.random() * 3.5;
+      const lid = mode === 'sleep' || this.blinkT < 0 ? 0.08 : (mode === 'soak' || mode === 'sit' ? 0.7 : 1);
+      if (pt.eyeL) pt.eyeL.scale.y = lid; if (pt.eyeR) pt.eyeR.scale.y = lid;
     }
   };
   api.attach();

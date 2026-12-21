@@ -19,3 +19,6 @@
 - **아이콘**: 라인 SVG(1.7 stroke) — 기존 30종 + v7 신규 18종(i-map, i-chev-left/right, i-x, i-check, i-lock, i-medal, i-tools, i-move, i-center, i-lantern, i-fence, i-flower, i-basket, i-tree, i-blossom, i-mushroom, i-hammock, i-duck, i-onsen, i-tent, i-fountain).
 - **UI 디자인 참고**: unslop / taste-skill (Damir Sokolovsky, CC BY 4.0) 아이디어를 방향 참고로만 사용, CSS·마크업은 프로젝트 자체 작성.
 - **검토**: Google Gemini(gemini-3.5-flash-lite) — UI 방향·밸런스 리뷰 텍스트만 사용(코드/에셋 미포함).
+
+## v8 (2026-12-21)
+- **카피바라 3D 모델 `assets/capybara.glb` 교체**: 프로젝트 자체 제작(코드로 만든 SDF 모델, 43,800 tris, 685KB). v7 TripoSR 모델은 더 이상 사용하지 않음.

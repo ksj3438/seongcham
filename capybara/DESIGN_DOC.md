@@ -332,3 +332,10 @@
 - 단일 HTML: `_capy_qa/v7/build_single_v7.py` → `downloads/카피바라_던전_v7.html`(3.86MB, three+GLTFLoader+GLB base64 인라인). `file://`에서 `src='inline-b64'`, 콘솔 에러 0·외부 요청 0, 로비/마을/전투 정상.
 - 배포: `capybara_roguelike/`(index.html 1.19MB + three.global.js + GLTFLoader.global.js + assets/capybara.glb 1.19MB) → GH Pages `seongcham-pick/capybara/` · 단일 HTML · 미니앱 `9b884e73-32d9-4e86-90f8-f705c67bca00` · 스크린샷 `downloads/카피바라_v7_스크린샷/`.
 - 알려진 한계: 스테이지 2~20 미구현(잠금 슬롯), 실결제 미연동(테스트 지급), TRELLIS.2 텍스처 모델 미확보.
+
+---
+
+# v8 (2026-12-21) - 좌우 대칭 카피바라 + 관절 애니메이션
+- v7 모델은 한쪽 면이 납작하고 다리가 분리되지 않아 교체. 1.19MB -> 685KB.
+- 노드: body, head, legFL/FR/BL/BR, eyeL/R, mikanAnchor. 걷기(대각선 보행), 대시, 앉기, 서기, 잠, 헤엄, 눈 깜빡임, 고개 돌리기.
+- 테스트(헤드리스 크롬 390x844): 로비, 마을, 전투, 대시, 카드 화면 동작. 스크립트 오류 없음. 아이폰 실기기는 미확인.
